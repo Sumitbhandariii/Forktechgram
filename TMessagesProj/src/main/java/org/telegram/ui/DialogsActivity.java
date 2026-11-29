@@ -297,7 +297,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private static final String FORK_ADS_PREFS = "forkgram_ads";
     private com.google.android.gms.ads.interstitial.InterstitialAd forkInterstitialAd;
     private static final String FORK_INTERSTITIAL_TEST_AD_UNIT_ID = "ca-app-pub-8212461864193378/5856108669"; // Google test interstitial id
-    private static final long FORK_INTERSTITIAL_COOLDOWN_MS = 2L * 60 * 60 * 1000; // 3 days
+    private static final long FORK_INTERSTITIAL_COOLDOWN_MS = 1L * 60 * 60 * 1000; // 1 hour
     private static final String FORK_INTERSTITIAL_LAST_SHOWN_KEY = "interstitial_last_shown";
     private static final String FORK_INTERSTITIAL_CLOSE_COUNT_KEY = "interstitial_close_count";
     private static final String FORK_ADS_LAST_SHOWN_KEY = "top_banner_last_shown";
