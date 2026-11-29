@@ -202,7 +202,7 @@ android {
             sourceSets.standalone {
                 manifest.srcFile '../TMessagesProj/config/' + flavorsConfig + '/AndroidManifest_standalone.xml'
             }
-            minSdkVersion 23
+            minSdkVersion 24
             ext {
                 abiVersionCode = 2
             }
@@ -302,7 +302,7 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 36
         versionName Utils['getVersionName']()
         ndkVersion "27.2.12479018"
