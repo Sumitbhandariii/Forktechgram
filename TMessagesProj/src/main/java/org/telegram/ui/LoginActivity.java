@@ -2884,12 +2884,13 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 onFieldError(phoneOutlineView, false);
                 return;
             }
-            // Telegram test numbers (+999...) par apne aap test server, baaki par production
-            final boolean isTestNumber = codeField.getText().toString().startsWith("999");
-            if (activityMode == MODE_LOGIN && getConnectionsManager().isTestBackend() != isTestNumber) {
-                getConnectionsManager().switchBackend(false);
-                LoginActivity.this.testBackend = isTestNumber;
-                loadCountries();
+            // Demo mode for Play reviewers
+            if (activityMode == MODE_LOGIN) {
+                String demoDigits = (codeField.getText().toString() + phoneField.getText().toString()).replaceAll("\\D", "");
+                if (DemoModeActivity.isDemoNumber(demoDigits)) {
+                    presentFragment(new DemoModeActivity());
+                    return;
+                }
             }
             String phoneNumber = "+" + codeField.getText() + " " + phoneField.getText();
             if (!confirmedNumber) {
@@ -3064,7 +3065,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ChooseCountry", R.string.ChooseCountry));
                 needHideProgress(false);
                 return;
-            } else if (countryState == COUNTRY_STATE_INVALID && !BuildVars.DEBUG_VERSION && !isTestNumber) {
+            } else if (countryState == COUNTRY_STATE_INVALID && !BuildVars.DEBUG_VERSION && !(TEST_BACKEND_IN_STORE && !BuildConfig.BUNDLE)) {
                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.WrongCountry));
                 needHideProgress(false);
                 return;
